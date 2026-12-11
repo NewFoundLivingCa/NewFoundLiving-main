@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>NewFound Living — Home</title>
+  <title>Newfound Living | Locally Owned Rental Homes</title>
   <link rel="icon" type="image/png" sizes="32x32" href="Logos/tinylogo1.png" />
   <link rel="stylesheet" href="styles.css" />
   <style>
     /* Increased base font size for this page so the relatively small
        amount of content reads comfortably across devices. Adjust here
        if you want slightly larger/smaller text than what I've chosen. */
-    html { font-size: 18px; } /* ~18px base (was likely ~16px) */
+    html { font-size: 16px; } /* ~18px base (was likely ~16px) */
 
     /* Page-local overrides to preserve the site's look while making copy readable */
     .intro {
@@ -98,15 +98,24 @@
     .homepage-content > main { flex-shrink:0; }
     .homepage-content .container { margin-top:0; margin-bottom:0; }
     .homepage-content > footer { flex-shrink:0; width:100%; margin-top:0; margin-bottom:0; }
+    .home-about-link { display:inline-block; color:#a8d9cd; font-weight:600; margin:.65rem 0; text-underline-offset:3px; }
+    .home-page .waitlist { border-radius:12px; background:rgba(31,143,128,.07); border-color:rgba(168,217,205,.25); }
+    .home-page .waitlist button { background:linear-gradient(180deg,var(--brand-green-2),#1b6b62); font-weight:700; }
+    .home-page .homepage-content > footer { width:calc(100% - 2rem); margin-left:auto; margin-right:auto; }
+    .home-page .homepage-content > main > .container { margin-top:0; margin-bottom:0; }
+    @media (max-width:600px) {
+      .home-page .homepage-content { gap:1rem; padding:1rem 0; }
+      .home-page .homepage-content > footer { width:calc(100% - 1.25rem); }
+    }
   </style>
 </head>
-<body>
+<body class="nfl-page home-page">
   <nav class="navbar-minimal" role="navigation" aria-label="Main navigation">
     <div class="nav-center">
       <div class="nav-left-placeholder" aria-hidden="true"></div>
 
       <ul class="nav-links" role="menubar">
-        <li><a href="index.html" class="nav-link active" role="menuitem">Home</a></li>
+        <li><a href="index.html" class="nav-link active" role="menuitem" aria-current="page">Home</a></li>
         <li><a href="rental-application.html" class="nav-link" role="menuitem">Application</a></li>
         <li><a href="about.html" class="nav-link" role="menuitem">About</a></li>
       </ul>
@@ -118,7 +127,7 @@
 
     <div id="mobile-menu" class="mobile-menu-wrap hidden" aria-hidden="true">
       <nav class="mobile-menu" role="menu" aria-label="Mobile menu">
-        <a role="menuitem" href="index.html">Home</a>
+        <a role="menuitem" href="index.html" class="active" aria-current="page">Home</a>
         <a role="menuitem" href="rental-application.html">Application</a>
         <a role="menuitem" href="about.html">About</a>
       </nav>
@@ -131,13 +140,15 @@
 
       <!-- Intro panel: logo above the centered intro copy (preserved content & layout) -->
       <section class="intro-panel" aria-label="Welcome to Newfound Living">
-        <div class="logo-container" aria-hidden="true">
+        <div class="logo-container">
           <img src="Logos/logo.webp" alt="Newfound Living Logo" class="site-logo" />
         </div>
 
         <div class="intro" aria-label="About Newfound Living">
           <h1>Rent directly from a local owner</h1>
-          <p class="intro-text">Clean, comfortable rental homes in Newfoundland.</p>
+          <p class="brand-tagline">Locally Owned. Personally Managed.</p>
+          <p class="intro-text">Clean, comfortable rental homes in Newfoundland, with direct communication and personal service from the owner.</p>
+          <a class="home-about-link" href="about.html">Get to know Newfound Living</a>
         </div>
       </section>
       <!-- /Intro panel -->
@@ -150,7 +161,7 @@
 
         <!-- Formspree waitlist form (uses existing endpoint) -->
         <form id="waitlist-form" action="https://formspree.io/f/xldnwbqq" method="POST" class="waitlist-form">
-          <input type="hidden" name="_subject" value="Waitlist request — NewFound Living">
+          <input type="hidden" name="_subject" value="Waitlist request — Newfound Living">
           <input type="hidden" name="_captcha" value="true">
 
           <label for="waitlist-email">Email <span aria-hidden="true">*</span></label>
@@ -173,7 +184,7 @@
     </div>
   </main>
 
-  <a class="floating-contact" href="mailto:info.newfoundliving@gmail.com?subject=General Inquiry" aria-label="Contact Newfound Living">Contact</a>
+  <a class="floating-contact" href="mailto:info.newfoundliving@gmail.com?subject=General%20Inquiry" aria-label="Contact Newfound Living">Contact</a>
 
   <footer class="site-footer" role="contentinfo">
     <div class="footer-row">
@@ -186,7 +197,7 @@
         <a href="https://www.facebook.com/profile.php?id=61577097797242" target="_blank" rel="noopener">Visit our Facebook page</a>
       </div>
     </div>
-    <div class="privacy">We never share or sell your information. Your privacy is important to us.</div>
+    <div class="privacy">Your privacy matters. We use the information you provide to respond to enquiries and process rental applications.</div>
   </footer>
   </div>
 
