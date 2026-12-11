@@ -362,3 +362,40 @@ body.nfl-page { min-height: 100vh; min-height: 100svh; height: auto; }
   .nfl-page .form-actions .btn-primary { width: 100%; }
   .nfl-page .occupant-fields input, .nfl-page .reference-fields input { flex: 1 1 100% !important; width: 100% !important; }
 }
+
+/* Compact mobile navigation: keep the hamburger, remove the full-width bar. */
+@media (max-width:760px) {
+  .nfl-page .navbar-minimal {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding: 8px 0 0;
+    margin: 0;
+  }
+  .nfl-page .nav-center {
+    width: 100%;
+    height: auto;
+    padding: 0 12px;
+    justify-content: flex-end;
+  }
+  .nfl-page .nav-left-placeholder { display: none; }
+  .nfl-page .nav-toggle {
+    width: 44px;
+    height: 44px;
+    background: rgba(16,19,20,.96);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.22);
+  }
+  .nfl-page .mobile-menu-wrap {
+    top: calc(100% + 6px);
+    right: 12px;
+    max-width: calc(100vw - 24px);
+    background: rgba(16,19,20,.98);
+  }
+  .nfl-page main > .container { margin-top: .55rem; }
+  .nfl-page.home-page .homepage-content { padding-top: .55rem; }
+  .nfl-page.home-page .homepage-content > main > .container { margin-top: 0; }
+}
