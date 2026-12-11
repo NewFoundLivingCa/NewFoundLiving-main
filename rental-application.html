@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Rental Application - Newfound Living</title>
+  <title>Rental Application | Newfound Living</title>
   <link rel="icon" type="image/png" sizes="32x32" href="Logos/tinylogo1.png" />
   <link rel="stylesheet" href="styles.css" />
   <style>
@@ -43,16 +43,21 @@
     }
 
     .required-note { font-size:0.95rem; color: #dfeee9; text-align:center; margin-bottom:0.6rem; }
+    .application-intro { max-width: 42rem; margin: .6rem auto 1rem; line-height: 1.6; }
+    .application-intro a { color:#a8d9cd; text-underline-offset:3px; }
+    .application-page .centered-title { margin:.8rem 0 .4rem; }
+    .application-page .brand-tagline { margin:0; }
+    .application-page .required-note { margin:0 auto 1.4rem; max-width:42rem; line-height:1.5; }
   </style>
 </head>
-<body>
+<body class="nfl-page application-page">
   <nav class="navbar-minimal" role="navigation" aria-label="Main navigation">
     <div class="nav-center">
       <div class="nav-left-placeholder" aria-hidden="true"></div>
 
       <ul class="nav-links" role="menubar" aria-hidden="false">
         <li><a role="menuitem" href="index.html" class="nav-link">Home</a></li>
-        <li><a role="menuitem" href="rental-application.html" class="nav-link active">Application</a></li>
+        <li><a role="menuitem" href="rental-application.html" class="nav-link active" aria-current="page">Application</a></li>
         <li><a role="menuitem" href="about.html" class="nav-link">About</a></li>
       </ul>
 
@@ -64,7 +69,7 @@
     <div id="mobile-menu" class="mobile-menu-wrap hidden" aria-hidden="true">
       <nav class="mobile-menu" role="menu" aria-label="Mobile menu">
         <a role="menuitem" href="index.html">Home</a>
-        <a role="menuitem" href="rental-application.html" class="active">Application</a>
+        <a role="menuitem" href="rental-application.html" class="active" aria-current="page">Application</a>
         <a role="menuitem" href="about.html">About</a>
       </nav>
     </div>
@@ -75,8 +80,10 @@
       <img src="Logos/logo.webp" alt="Newfound Living Logo" class="logo" />
 
       <h1 class="centered-title">Rental Application</h1>
+      <p class="brand-tagline">Locally Owned. Personally Managed.</p>
+      <p class="application-intro">Applying for a Newfound Living rental? Complete the form below. For future availability, <a href="index.html#rentals-full">join our waitlist</a>.</p>
 
-      <p class="required-note">Complete the required fields. Additional occupants, occupant phone numbers, pet breed, and other information are optional.</p>
+      <p class="required-note">Complete the required fields. Add additional occupants or pet details where applicable.</p>
 
       <!-- Success message area -->
       <div id="submitSuccess" class="submit-success" role="status" aria-live="polite"></div>
@@ -88,7 +95,6 @@
         <input type="hidden" name="_next" id="_next" value="" />
         <input type="hidden" name="_replyto" id="_replyto" value="" />
         <input type="hidden" name="_captcha" value="true" />
-        <input type="hidden" name="Property" value="16 Carlow Place — Main Floor Unit" />
 
         <fieldset class="form-section" aria-label="Personal information">
           <h2>Personal Information</h2>
@@ -130,7 +136,7 @@
         </fieldset>
 
         <fieldset class="form-section" aria-label="Employment and proof of income">
-          <h2>Employment / Income</h2>
+          <h2>Employment &amp; Income</h2>
           <label for="employer-name">Employer Name</label>
           <input type="text" id="employer-name" name="employer_name" required />
 
@@ -164,7 +170,7 @@
         </fieldset>
 
         <fieldset class="form-section" aria-label="Pets">
-          <h2>PETS</h2>
+          <h2>Pets</h2>
 
           <div class="pets-center-block" style="margin-top:.6rem;">
             <div class="pets-question-label" style="font-weight:600; margin-bottom:10px; text-align:center;">Do you have pets?</div>
@@ -257,10 +263,10 @@
       </div>
     </div>
 
-    <div class="privacy">We never share or sell your information. Your privacy is important to us.</div>
+    <div class="privacy">Your privacy matters. We use the information you provide to respond to enquiries and process rental applications.</div>
   </footer>
 
-  <a class="floating-contact" href="mailto:info.newfoundliving@gmail.com?subject=General Inquiry" aria-label="Contact Newfound Living">Contact</a>
+  <a class="floating-contact" href="mailto:info.newfoundliving@gmail.com?subject=General%20Inquiry" aria-label="Contact Newfound Living">Contact</a>
 
   <script>
 
