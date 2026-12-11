@@ -320,3 +320,45 @@ fieldset.form-section { min-width:0; }
   fieldset.form-section { padding:1rem; }
   .occupant-fields input, .reference-fields input { min-width:0; }
 }
+
+/* Shared visual system for the three public pages. */
+body.nfl-page { min-height: 100vh; min-height: 100svh; height: auto; }
+.nfl-page .navbar-minimal { margin-bottom: 0; }
+.nfl-page main > .container {
+  width: calc(100% - 2rem);
+  max-width: var(--container-max-width);
+  margin: 1.5rem auto;
+  padding: clamp(1.15rem, 4vw, 3rem);
+  background: rgba(16,19,20,.98);
+  color: #e9f6f2;
+}
+.nfl-page main h1 { font-size: clamp(1.65rem, 4vw, 2.5rem); line-height: 1.2; color: #fff; }
+.nfl-page .site-footer {
+  width: calc(100% - 2rem);
+  margin: 1.5rem auto 1rem;
+  padding: 1.4rem 1rem;
+  background: rgba(16,19,20,.98);
+  font-size: .95rem;
+  overflow-wrap: anywhere;
+}
+.nfl-page .site-footer img.icon { flex-shrink: 0; }
+.nfl-page .site-footer a { min-width: 0; }
+.nfl-page .brand-tagline { color: #a8d9cd; font-weight: 700; line-height: 1.5; }
+.nfl-page .nav-links a:focus-visible, .nfl-page a:focus-visible,
+.nfl-page button:focus-visible, .nfl-page input:focus-visible,
+.nfl-page select:focus-visible, .nfl-page textarea:focus-visible {
+  outline: 2px solid #a8d9cd; outline-offset: 3px;
+}
+.nfl-page select option { background: #202829; color: #fff; }
+.nfl-page .pet-option input:focus-visible + .radio-square { outline: 2px solid #a8d9cd; outline-offset: 3px; }
+.nfl-page .form-section .btn-primary, .nfl-page .form-section .btn-primary--small,
+.nfl-page .form-actions .btn-primary { min-height: 44px; white-space: normal; line-height: 1.35; }
+.nfl-page .form-section { border-radius: 12px; border-color: var(--muted); }
+.nfl-page .form-section h2 { color: #e9f6f2; }
+@media (max-width: 600px) {
+  .nfl-page main > .container, .nfl-page .site-footer { width: calc(100% - 1.25rem); }
+  .nfl-page .site-footer { padding: 1.1rem .75rem; }
+  .nfl-page .form-actions { width: 100%; }
+  .nfl-page .form-actions .btn-primary { width: 100%; }
+  .nfl-page .occupant-fields input, .nfl-page .reference-fields input { flex: 1 1 100% !important; width: 100% !important; }
+}
