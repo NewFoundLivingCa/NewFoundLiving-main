@@ -424,9 +424,8 @@ body.nfl-page { min-height: 100vh; min-height: 100svh; height: auto; }
 .service-grid>a { min-height:55px; display:flex; align-items:center; justify-content:center; text-decoration:none; }
 .resource-lead { max-width:42rem; margin:1rem auto; }
 .resource-note { color:#b8dcd4; font-size:.95rem; }
-.faq details { text-align:left; border-bottom:1px solid var(--muted); padding:1rem 0; }
-.faq summary { cursor:pointer; font-weight:600; color:#fff; }
-.faq details p { margin:.7rem 0 0; }
+
+
 .privacy-copy { text-align:left; max-width:45rem; margin:1.5rem auto; overflow-wrap:anywhere; }
 .privacy-copy h2 { font-size:1.2rem; margin:1.5rem 0 .5rem; }
 .footer-policy { margin:.7rem 0 0; font-size:.9rem; }
@@ -448,16 +447,7 @@ body.nfl-page { min-height: 100vh; min-height: 100svh; height: auto; }
 .support-copy span { font-size:.88rem; line-height:1.45; color:#b8dcd4; }
 .tenant-emergency { display:flex; align-items:flex-start; text-align:left; gap:.6rem; font-size:.85rem; line-height:1.5 !important; color:#b8dcd4; margin:1rem 0 1.4rem; }
 .tenant-emergency .support-icon { width:19px; height:19px; margin-top:.1rem; }
-.tenant-faq { border-top:1px solid var(--muted); padding-top:1.3rem; text-align:left; }
-.tenant-faq h2 { margin:0 0 .7rem; font-size:clamp(1.15rem,3vw,1.45rem); }
-.tenant-faq details { border-bottom:1px solid var(--muted); }
-.tenant-faq summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:48px; padding:.65rem 0; cursor:pointer; list-style:none; font-weight:600; font-size:.95rem; }
-.tenant-faq summary::-webkit-details-marker { display:none; }
-.tenant-faq summary::after { content:"+"; color:#a8d9cd; font-size:1.3rem; flex-shrink:0; }
-.tenant-faq details[open] summary::after { content:"−"; }
-.tenant-faq summary:focus-visible { outline:2px solid #a8d9cd; outline-offset:3px; }
-.tenant-faq details p { margin:0 1.3rem .9rem 0; color:#b8dcd4; font-size:.92rem; }
-.tenant-application { margin-top:1.3rem; }
+
 .nfl-page .site-footer.compact-footer { padding:.85rem 1rem; }
 .compact-footer-links { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.2rem 1rem; }
 .compact-footer-links a,.compact-footer-links a:visited { display:inline-flex; align-items:center; gap:.35rem; min-height:44px; color:#e9f6f2; text-decoration:none; font-size:.9rem; }
@@ -467,6 +457,12 @@ body.nfl-page { min-height: 100vh; min-height: 100svh; height: auto; }
 @media(max-width:600px) {
   .tenant-support { grid-template-columns:minmax(0,1fr); }
   .tenant-support-card { min-height:76px; padding:.85rem; }
-  .tenant-application { width:100%; }
+
   .nfl-page .site-footer.compact-footer { padding:.55rem .7rem .8rem; }
 }
+
+/* Final homepage and portfolio refinement. */
+.home-page .availability-status { margin:.55rem 0; }
+.home-portfolio-link { margin:1.25rem 0 .25rem; text-align:center; }
+.portfolio-copy h2 { font-size:1.2rem; margin:0 0 .5rem; }
+.portfolio-card .property-visual { aspect-ratio:auto; min-height:96px; height:96px; }
