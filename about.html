@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>About - Newfound Living</title>
+  <title>About | Newfound Living</title>
   <link rel="icon" type="image/png" sizes="32x32" href="Logos/tinylogo1.png" />
   <link rel="stylesheet" href="styles.css" />
   <style>
@@ -57,9 +57,11 @@
     @media (max-width: 360px) {
       .difference-grid { grid-template-columns: minmax(0,1fr); }
     }
+    .about-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.75rem 1.1rem; }
+    .about-contact-link { display:inline-flex; min-height:44px; align-items:center; color:#a8d9cd; font-weight:600; text-underline-offset:3px; }
   </style>
 </head>
-<body>
+<body class="nfl-page about-page">
   <nav class="navbar-minimal" role="navigation" aria-label="Main navigation">
     <div class="nav-center">
       <div class="nav-left-placeholder" aria-hidden="true"></div>
@@ -89,7 +91,7 @@
       <header class="about-hero">
         <img src="Logos/logo.webp" alt="Newfound Living Logo" class="logo">
         <h1>About Newfound Living</h1>
-        <p class="about-eyebrow">Locally Owned. Personally Managed.</p>
+        <p class="about-eyebrow brand-tagline">Locally Owned. Personally Managed.</p>
         <p class="about-lead">Quality homes. Direct relationships. A long-term commitment to Newfoundland.</p>
       </header>
 
@@ -145,7 +147,10 @@
       <section class="about-block about-commitment" aria-labelledby="our-commitment">
         <h2 id="our-commitment">Our Commitment</h2>
         <p class="about-copy">We don’t simply manage properties. We own them, invest in them and take pride in them. Our goal is to provide dependable homes and build lasting relationships with the people who live in them.</p>
-        <a class="btn-primary about-cta" href="mailto:info.newfoundliving@gmail.com?subject=General%20Inquiry">Get in Touch</a>
+        <div class="about-actions">
+          <a class="btn-primary about-cta" href="index.html#rentals-full">Rental Availability</a>
+          <a class="about-contact-link" href="mailto:info.newfoundliving@gmail.com?subject=General%20Inquiry">Get in Touch</a>
+        </div>
       </section>
     </div>
   </main>
@@ -164,10 +169,10 @@
       </div>
     </div>
 
-    <div class="privacy">We never share or sell your information. Your privacy is important to us.</div>
+    <div class="privacy">Your privacy matters. We use the information you provide to respond to enquiries and process rental applications.</div>
   </footer>
 
-  <a class="floating-contact" href="mailto:info.newfoundliving@gmail.com?subject=General Inquiry" aria-label="Contact Newfound Living">Contact</a>
+  <a class="floating-contact" href="mailto:info.newfoundliving@gmail.com?subject=General%20Inquiry" aria-label="Contact Newfound Living">Contact</a>
 
 
   <script src="js/navigation.js" defer></script>
