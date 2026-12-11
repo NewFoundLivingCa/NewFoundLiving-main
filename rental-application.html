@@ -48,6 +48,21 @@
     .application-page .centered-title { margin:.8rem 0 .4rem; }
     .application-page .brand-tagline { margin:0; }
     .application-page .required-note { margin:0 auto 1.4rem; max-width:42rem; line-height:1.5; }
+    #rental-form [hidden] { display:none !important; }
+    .wizard-progress { width:100%; max-width:700px; }
+    .wizard-caption { display:flex; justify-content:space-between; color:#a8d9cd; font-weight:600; }
+    #step-progress { width:100%; height:10px; accent-color:#43a895; margin:.65rem 0; }
+    #wizard-error { width:100%; max-width:700px; padding:.8rem; background:rgba(228,76,76,.12); color:#ffdede; border-radius:8px; text-align:left; }
+    .application-page .wizard-actions { display:flex; gap:.75rem; width:100%; max-width:700px; justify-content:space-between; }
+    .application-page .wizard-actions button { width:auto; flex:1; min-height:48px; }
+    .consent-label { display:flex; align-items:flex-start; gap:.6rem; line-height:1.5; padding:.8rem; border:1px solid var(--muted); border-radius:8px; margin:1rem 0; }
+    .consent-label input { flex-shrink:0; accent-color:#43a895; }
+    .review-block { border-bottom:1px solid var(--muted); padding:.8rem 0; }
+    .review-block h3 { color:#a8d9cd; margin:.2rem 0; }
+    .review-block p { overflow-wrap:anywhere; white-space:pre-wrap; margin:.4rem 0; }
+    .review-block button { min-height:44px; }
+    .application-page .form-section h2 { font-size:1.4rem; }
+    @media(max-width:600px) { .application-page .form-section { padding:1rem; } }
   </style>
 </head>
 <body class="nfl-page application-page">
@@ -83,7 +98,7 @@
       <p class="brand-tagline">Locally Owned. Personally Managed.</p>
       <p class="application-intro">Applying for a Newfound Living rental? Complete the form below. For future availability, <a href="index.html#rentals-full">join our waitlist</a>.</p>
 
-      <p class="required-note">Complete the required fields. Add additional occupants or pet details where applicable.</p>
+      <p class="required-note">Complete each step, then review and submit your application. Optional fields are marked where applicable.</p>
 
       <!-- Success message area -->
       <div id="submitSuccess" class="submit-success" role="status" aria-live="polite"></div>
@@ -96,6 +111,7 @@
         <input type="hidden" name="_replyto" id="_replyto" value="" />
         <input type="hidden" name="_captcha" value="true" />
 
+        <div class="wizard-progress"><div class="wizard-caption"><span id="step-label">Step 1 of 6</span><span id="step-percent">17%</span></div><progress id="step-progress" max="6" value="1" aria-label="Application progress"></progress></div><p id="wizard-error" role="alert" hidden></p>
         <fieldset class="form-section" aria-label="Personal information">
           <h2>Personal Information</h2>
 
@@ -111,17 +127,17 @@
           <label for="current-address">Current Address</label>
           <textarea id="current-address" name="current_address" rows="2" required></textarea>
 
-          <label for="landlord-name">Current Landlord Name</label>
-          <input type="text" id="landlord-name" name="landlord_name" required />
+          <label for="landlord-name">Current Landlord Name (if applicable)</label>
+          <input type="text" id="landlord-name" name="landlord_name" />
 
-          <label for="landlord-contact">Landlord Contact (Phone or Email)</label>
-          <input type="text" id="landlord-contact" name="landlord_contact" required />
+          <label for="landlord-contact">Landlord Contact (if applicable)</label>
+          <input type="text" id="landlord-contact" name="landlord_contact" />
         </fieldset>
 
         <fieldset class="form-section" aria-label="Property details">
           <h2>Property Details</h2>
 
-          <label for="property-address">Property Address</label>
+          <label for="property-address">Property and Unit Address</label>
           <input type="text" id="property-address" name="property_address" required placeholder="e.g., 123 Main St" />
 
           <label for="move-in-date">Desired Move-in Date</label>
@@ -137,12 +153,14 @@
 
         <fieldset class="form-section" aria-label="Employment and proof of income">
           <h2>Employment &amp; Income</h2>
-          <label for="employer-name">Employer Name</label>
-          <input type="text" id="employer-name" name="employer_name" required />
+          <label for="income-source">Primary income source</label><select id="income-source" name="income_source" required><option value="">Select</option><option>Employment</option><option>Self-employment</option><option>Pension</option><option>Benefits or financial assistance</option><option>Student funding</option><option>Other or multiple sources</option></select>
+          <label for="monthly-income">Monthly household income before tax (CAD, optional)</label><input id="monthly-income" name="monthly_income" type="number" min="0" step="0.01" inputmode="decimal">
+          <label for="employer-name">Employer or business name (if applicable)</label>
+          <input type="text" id="employer-name" name="employer_name" />
 
           <label><strong>Proof of Income / Financial Assistance</strong></label>
           <p class="helper">
-            Upload via Google Form, or choose Email to attach documents to an outgoing message.
+            Choose how you intend to provide proof of income. Documents are sent separately; you may submit this application first.
           </p>
 
           <div class="option-group" role="radiogroup" aria-label="Proof submission method" style="text-align:center;">
@@ -167,16 +185,25 @@
               <button type="button" id="email-proof-btn" class="btn-primary--small" title="Email proof">Email Proof of Income</button>
             </div>
           </div>
+          <label for="proof-status">Document status</label><select id="proof-status" name="proof_status" required><option value="">Select</option><option>Already sent</option><option>Will send separately</option><option>Need assistance</option></select>
+          <p class="helper">Please do not send unnecessary sensitive details such as a social insurance number.</p>
         </fieldset>
 
         <fieldset class="form-section" aria-label="Pets">
-          <h2>Pets</h2>
+          <h2>Occupants &amp; Pets</h2>
+          <label>Additional Occupants</label>
+          <div id="occupants-list"></div>
+          <div style="margin-top:10px; display:flex; justify-content:flex-start; width:100%; max-width:700px;">
+            <button type="button" class="btn-primary" id="add-occupant" aria-label="Add occupant">+ Add Occupant</button>
+          </div>
+
+
 
           <div class="pets-center-block" style="margin-top:.6rem;">
             <div class="pets-question-label" style="font-weight:600; margin-bottom:10px; text-align:center;">Do you have pets?</div>
 
             <div class="pet-radio-group" role="radiogroup" aria-label="Do you have pets?">
-              <label class="pet-option" tabindex="0">
+              <label class="pet-option">
                 <input type="radio" name="pets" value="Yes" />
                 <span class="radio-square yes"><span class="icon check-icon">✓</span></span>
                 <span class="pet-label-text">Yes</span>
@@ -190,60 +217,46 @@
             </div>
           </div>
 
-          <label for="pet-type" style="margin-top:8px;">Other / Breed (if applicable)</label>
+          <div id="pet-fields"><label for="pet-type" style="margin-top:8px;">Type / Breed (optional)</label>
           <input type="text" id="pet-type" name="pet_type_text" placeholder="e.g., Beagle, Medium / Other details" />
 
           <label for="pet-number">How many pets?</label>
           <input type="number" id="pet-number" name="pet_number" min="0" />
 
           <label for="pet-details">Description (age, size, etc.)</label>
-          <textarea id="pet-details" name="pet_details" placeholder="e.g., 3 years, medium size, vaccinated" rows="3"></textarea>
+          <textarea id="pet-details" name="pet_details" placeholder="e.g., 3 years, medium size, vaccinated" rows="3"></textarea></div>
         </fieldset>
 
         <fieldset class="form-section" aria-label="Other details">
-          <h2>Other Details</h2>
+          <h2>References &amp; Other Details</h2>
 
-          <label>Additional Occupants</label>
-          <div id="occupants-list"></div>
-          <div style="margin-top:10px; display:flex; justify-content:flex-start; width:100%; max-width:700px;">
-            <button type="button" class="btn-primary" id="add-occupant" aria-label="Add occupant">+ Add Occupant</button>
-          </div>
-
-          <label style="margin-top:12px; display:block;">References</label>
+          <label style="margin-top:12px; display:block;">References (if available)</label>
           <div id="references-list">
-            <div class="reference-fields" data-index="1" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:.4rem;">
-              <input type="text" name="reference_name_1" placeholder="Name" style="flex:1 1 200px" required />
-              <input type="tel" name="reference_phone_1" placeholder="Phone Number" style="width:160px" required />
-              <input type="text" name="reference_relationship_1" placeholder="Relationship" style="flex:1 1 160px" required />
-            </div>
+            
           </div>
           <div style="margin-top:10px; display:flex; justify-content:flex-start; width:100%; max-width:700px;">
             <button type="button" class="btn-primary" id="add-reference" aria-label="Add reference">+ Add Reference</button>
           </div>
 
-          <label for="emergency-contact" style="margin-top:12px">Emergency Contact Name</label>
-          <input type="text" id="emergency-contact" name="emergency_contact" required />
 
-          <label for="emergency-phone">Emergency Contact Phone</label>
-          <input type="tel" id="emergency-phone" name="emergency_phone" required />
-
-          <label for="other-info">Any other information you'd like to provide?</label>
+          <label for="other-info">Any other information you’d like to provide? (optional)</label>
           <textarea id="other-info" name="other_info" rows="3"></textarea>
         </fieldset>
 
         <fieldset class="form-section" aria-label="Declaration">
-          <h2>Declaration</h2>
-          <p class="helper">I declare that the information provided is true and complete. I authorize Newfound Living to verify this application.</p>
+          <h2>Review &amp; Declaration</h2><div id="review-content"></div>
+          <p class="helper">Newfound Living uses this information to assess your application. Applications are submitted through Formspree; supporting documents may be sent through Google Forms or email. Submitting does not guarantee approval or create a tenancy.</p>
 
-          <label for="applicant-signature">Signature</label>
+          <label class="consent-label"><input type="checkbox" name="verification_consent" value="Yes" required> I declare that my information is accurate and authorize Newfound Living to contact my listed landlord and references to verify relevant application information.</label>
+          <label for="applicant-signature">Electronic signature (full name)</label>
           <input type="text" id="applicant-signature" name="applicant_signature" required />
 
           <label for="applicant-signature-date">Date</label>
           <input type="date" id="applicant-signature-date" name="applicant_signature_date" required />
         </fieldset>
 
-        <div class="form-actions" role="group" aria-label="Form actions">
-          <button type="submit" class="btn-primary" aria-label="Submit rental application">Submit Application</button>
+        <div class="form-actions wizard-actions" role="group" aria-label="Form actions"><button type="button" id="wizard-back" class="btn-primary" hidden>Back</button><button type="button" id="wizard-next" class="btn-primary">Next Step</button>
+          <button type="submit" id="wizard-submit" class="btn-primary" aria-label="Submit rental application" hidden>Submit Application</button>
         </div>
       </form>
     </div>
@@ -288,8 +301,6 @@
         div.style.marginTop = '.6rem';
         div.innerHTML = `
           <input type="text" name="occupant_name_${occupantCount}" aria-label="Occupant name" placeholder="Name" style="flex:1 1 200px" required />
-          <input type="number" name="occupant_age_${occupantCount}" aria-label="Occupant age" placeholder="Age" min="0" style="width:120px" required />
-          <input type="tel" name="occupant_phone_${occupantCount}" aria-label="Occupant phone number (optional)" placeholder="Phone (optional)" style="flex:1 1 180px" />
           <button type="button" class="btn-primary--small remove-entry" aria-label="Remove occupant" style="margin-left:6px;">Remove</button>
         `;
         occupantsList.appendChild(div);
@@ -297,7 +308,7 @@
       });
     }
 
-    let referenceCount = 1;
+    let referenceCount = 0;
     const addReferenceBtn = document.getElementById('add-reference');
     const referencesList = document.getElementById('references-list');
     if (addReferenceBtn) {
@@ -374,159 +385,74 @@
     updatePetRequireds();
   })();
 
-  // Formspree integration + improved validation with inline error and auto-scroll/focus
-  (function () {
-    const form = document.getElementById('rental-form');
-    const subjInput = document.getElementById('_subject');
-    const nextInput = document.getElementById('_next');
-    const replyInput = document.getElementById('_replyto');
-    const successEl = document.getElementById('submitSuccess');
-
-    function setNextUrl() {
-      const base = window.location.origin + window.location.pathname;
-      nextInput.value = base + '?submitted=1';
+  // Six-step application: keep all answers in the form until confirmed submission.
+  (() => {
+    const form=document.getElementById('rental-form');
+    const steps=Array.from(form.querySelectorAll('fieldset.form-section'));
+    const back=document.getElementById('wizard-back'), next=document.getElementById('wizard-next'), submit=document.getElementById('wizard-submit');
+    const error=document.getElementById('wizard-error'), success=document.getElementById('submitSuccess');
+    let current=0,sending=false;
+    const clear=()=>{error.hidden=true;error.textContent='';};
+    const fail=message=>{error.textContent=message;error.hidden=false;error.scrollIntoView({block:'center'});};
+    const date=new Date();
+    document.getElementById('applicant-signature-date').value=date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+    function syncPets(){
+      const yes=form.querySelector('input[name="pets"]:checked')?.value==='Yes';
+      const box=document.getElementById('pet-fields');box.hidden=!yes;
+      box.querySelectorAll('input,textarea').forEach(el=>{el.disabled=!yes;});
+      document.getElementById('pet-number').required=yes;
+      document.getElementById('pet-details').required=yes;
     }
-    setNextUrl();
-
-    // Remove any existing inline error
-    function clearInlineErrors() {
-      const errors = form.querySelectorAll('.field-error');
-      errors.forEach(e => e.remove());
+    form.querySelectorAll('[name="pets"]').forEach(el=>el.addEventListener('change',syncPets));
+    function review(){
+      const root=document.getElementById('review-content');root.replaceChildren();
+      steps.slice(0,5).forEach((step,i)=>{
+        const block=document.createElement('div');block.className='review-block';
+        const h=document.createElement('h3');h.textContent=step.querySelector('h2').textContent;block.append(h);
+        step.querySelectorAll('input,select,textarea').forEach(el=>{
+          if(el.disabled||!el.value||(['radio','checkbox'].includes(el.type)&&!el.checked))return;
+          const p=document.createElement('p');
+          const label=el.type==='radio'?(el.name==='pets'?'Pets':'Proof method'):(el.labels?.[0]?.textContent.trim()||el.getAttribute('aria-label')||el.placeholder||el.name);
+          p.textContent=label+': '+(el.tagName==='SELECT'?el.selectedOptions[0].textContent:el.value);block.append(p);
+        });
+        const b=document.createElement('button');b.type='button';b.className='btn-primary--small';b.textContent='Edit';b.addEventListener('click',()=>show(i));block.append(b);root.append(block);
+      });
     }
-
-    // Place an inline error message near the specified element (or group)
-    function showInlineError(elem, message) {
-      clearInlineErrors();
-      const wrapper = document.createElement('div');
-      wrapper.className = 'field-error';
-      wrapper.setAttribute('role', 'alert');
-      wrapper.textContent = message || 'Please fill out this field.';
-      // Determine insertion point:
-      // - For radio/checkbox groups, find nearest group container (role=radiogroup or .pet-radio-group or .option-group)
-      // - Otherwise insert after the form control
-      let insertAfter = elem;
-      if (elem && elem.type === 'radio') {
-        const rg = elem.closest('[role="radiogroup"]') || elem.closest('.pet-radio-group') || elem.closest('.option-group');
-        if (rg) insertAfter = rg;
-      } else {
-        // If the field is inside .occupant-fields or .reference-fields, target that block
-        const block = elem.closest('.occupant-fields') || elem.closest('.reference-fields');
-        if (block) insertAfter = block;
-      }
-
-      // Insert after chosen element
-      if (insertAfter && insertAfter.parentNode) {
-        insertAfter.parentNode.insertBefore(wrapper, insertAfter.nextSibling);
-        // smooth scroll wrapper into view
-        wrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else {
-        // fallback: append near top of form
-        form.insertBefore(wrapper, form.firstChild);
-        wrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-
-      // Remove error once field becomes valid
-      const removeOnValid = function () {
-        if (elem.checkValidity && elem.checkValidity()) {
-          wrapper.remove();
-          elem.removeEventListener('input', removeOnValid);
-          elem.removeEventListener('change', removeOnValid);
-        }
-      };
-      elem.addEventListener('input', removeOnValid);
-      elem.addEventListener('change', removeOnValid);
+    function show(index,focus=true){
+      current=index;clear();steps.forEach((s,i)=>s.hidden=i!==index);
+      document.getElementById('step-label').textContent='Step '+(index+1)+' of '+steps.length;
+      document.getElementById('step-percent').textContent=Math.round((index+1)/steps.length*100)+'%';
+      document.getElementById('step-progress').value=index+1;
+      back.hidden=index===0;next.hidden=index===steps.length-1;submit.hidden=index!==steps.length-1;
+      if(index===steps.length-1)review();
+      if(focus){const h=steps[index].querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});form.scrollIntoView({block:'start'});}
     }
-
-    // Determine best element to focus for a :invalid element (handle radio groups too)
-    function focusInvalidElement(invalidEl) {
-      if (!invalidEl) return;
-      if (invalidEl.type === 'radio') {
-        // focus first radio in group
-        const groupName = invalidEl.name;
-        const first = form.querySelector(`input[type="radio"][name="${groupName}"]`);
-        if (first) first.focus();
-      } else {
-        invalidEl.focus();
-      }
+    function validate(index){
+      const bad=Array.from(steps[index].querySelectorAll('input,select,textarea')).find(el=>el.willValidate&&(!el.checkValidity()||(el.required&&['text','tel','textarea'].includes(el.type)&&!el.value.trim())));
+      if(!bad)return true;
+      if(current!==index)show(index);
+      const label=bad.labels?.[0]?.textContent.trim()||bad.getAttribute('aria-label')||bad.placeholder||'Required field';
+      fail(label+': '+(bad.validationMessage||'Please complete this field.'));
+      bad.focus();bad.reportValidity();return false;
     }
-
-    form.addEventListener('submit', function (e) {
-      // Populate _replyto for Formspree
-      const emailVal = (document.getElementById('email') || {value:''}).value.trim();
-      replyInput.value = emailVal || '';
-
-      // Build a helpful subject line
-      const fullName = (document.getElementById('full-name') || {value:''}).value.trim();
-      const property = (document.getElementById('property-address') || {value:''}).value.trim();
-      const subjectParts = ['Rental Application'];
-      if (fullName) subjectParts.push(fullName);
-      if (property) subjectParts.push(property);
-      subjInput.value = subjectParts.join(' - ');
-
-      // Clear previous errors
-      clearInlineErrors();
-
-      // Let browser run built-in validation first
-      if (!form.checkValidity()) {
-        e.preventDefault();
-
-        // Find first invalid control
-        const firstInvalid = form.querySelector('input:invalid, select:invalid, textarea:invalid');
-        if (!firstInvalid) return;
-
-        // Use the browser's validation message if available; fallback to custom text
-        const message = firstInvalid.validationMessage || 'Please fill out this field.';
-
-        // Show inline error next to appropriate control and focus it
-        showInlineError(firstInvalid, message);
-        focusInvalidElement(firstInvalid);
-        return;
-      }
-
-      // Pet conditional check: if pets=yes, ensure pet fields are non-empty (safety)
-      const petSelected = document.querySelector('input[name="pets"]:checked');
-      if (petSelected && petSelected.value === 'Yes') {
-        const petDetailsField = document.getElementById('pet-details');
-        if (petDetailsField && !petDetailsField.value.trim()) {
-          e.preventDefault();
-          showInlineError(petDetailsField, 'Please describe your pet (age, size, etc.)');
-          focusInvalidElement(petDetailsField);
-          return;
-        }
-      }
-
-      // Normal submit proceeds to Formspree
-      // (no preventDefault)
+    next.addEventListener('click',()=>{clear();if(validate(current)&&current<steps.length-1)show(current+1);});
+    back.addEventListener('click',()=>{if(!sending&&current>0)show(current-1);});
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();if(sending)return;
+      if(current<steps.length-1){next.click();return;}
+      clear();for(let i=0;i<steps.length;i++)if(!validate(i))return;
+      document.getElementById('_subject').value=['Rental Application',document.getElementById('full-name').value.trim(),document.getElementById('property-address').value.trim()].join(' - ');
+      document.getElementById('_replyto').value=document.getElementById('email').value.trim();
+      const data=new FormData(form);data.delete('_next');
+      sending=true;submit.disabled=true;back.disabled=true;submit.textContent='Submitting…';
+      try{
+        const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});
+        if(!response.ok)throw Error('Submission unsuccessful');
+        form.hidden=true;form.style.display='none';success.textContent='Thank you — your application has been received. We will be in touch as appropriate.';success.style.display='block';success.tabIndex=-1;success.focus();
+      }catch(e){fail('We could not confirm your submission. Your answers are still here. Please try again or contact info.newfoundliving@gmail.com.');}
+      finally{sending=false;submit.disabled=false;back.disabled=false;submit.textContent='Submit Application';}
     });
-
-    // Show success message when redirected back with ?submitted=1
-    (function checkSuccessQuery() {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('submitted') === '1') {
-        successEl.textContent = 'Thank you — your application has been submitted. We will be in touch soon.';
-        successEl.style.display = 'block';
-        if (window.history && window.history.replaceState) {
-          const cleanUrl = window.location.origin + window.location.pathname;
-          window.history.replaceState({}, document.title, cleanUrl);
-        }
-        successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    })();
-
-  })();
-
-  // Accessibility helper: focus the first invalid field on 'invalid' event (redundant safety)
-  (function () {
-    const form = document.getElementById('rental-form');
-    if (!form) return;
-    form.addEventListener('invalid', function (e) {
-      e.preventDefault();
-      const firstInvalid = form.querySelector('input:invalid, select:invalid, textarea:invalid');
-      if (firstInvalid) {
-        // already handled above, but ensure focus
-        try { firstInvalid.focus(); } catch (err) {}
-      }
-    }, true);
+    syncPets();show(0,false);
   })();
   </script>
   <script src="js/navigation.js" defer></script>
