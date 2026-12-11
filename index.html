@@ -111,6 +111,23 @@
       .home-page .homepage-content { gap:1rem; padding:1rem 0; }
       .home-page .homepage-content > footer { width:calc(100% - 1.25rem); }
     }
+    /* Compact availability card with native, keyboard-accessible disclosure. */
+    .home-page .waitlist { padding:clamp(1rem,3vw,1.5rem); }
+    .waitlist .availability-heading { display:flex; align-items:center; justify-content:center; gap:.5rem; margin:0 0 .75rem; line-height:1.3; }
+    .availability-heading svg { flex-shrink:0; color:#a8d9cd; }
+    .waitlist .availability-status { margin:.45rem 0; font-size:1rem; line-height:1.5; }
+    .waitlist .availability-intro { margin:.5rem 0 1rem; font-size:.95rem; line-height:1.5; color:#b8dcd4; }
+    .waitlist-disclosure { max-width:740px; margin:0 auto; }
+    .waitlist-disclosure summary { display:flex; align-items:center; justify-content:center; gap:.55rem; min-height:48px; padding:.65rem 1rem; border:1px solid rgba(168,217,205,.25); border-radius:8px; background:linear-gradient(180deg,var(--brand-green-2),#1b6b62); color:#fff; font-weight:700; font-size:1rem; cursor:pointer; list-style:none; }
+    .waitlist-disclosure summary::-webkit-details-marker { display:none; }
+    .waitlist-disclosure summary:focus-visible { outline:2px solid #a8d9cd; outline-offset:3px; }
+    .waitlist-close-label { display:none; }
+    .waitlist-disclosure[open] .waitlist-open-label { display:none; }
+    .waitlist-disclosure[open] .waitlist-close-label { display:inline; }
+    .waitlist-disclosure[open] .waitlist-chevron { transform:rotate(180deg); }
+    .waitlist-disclosure[open] .waitlist-form { margin-top:1rem; }
+    .waitlist input, .waitlist textarea, .waitlist button { font-family:inherit; }
+    .waitlist input::placeholder, .waitlist textarea::placeholder { color:#a3b0ae; opacity:1; }
   </style>
 </head>
 <body class="nfl-page home-page">
@@ -166,9 +183,11 @@
       <!-- Rentals full + waitlist: replaces the previous ad/listing area.
            This keeps the site's header/footer/background identical while making the content larger and easier to read. -->
       <section id="rentals-full" class="waitlist" aria-labelledby="rentals-full-title">
-        <h2 id="rentals-full-title">Rental Availability</h2>
-        <p class="availability-status"><strong>All our rentals are currently full.</strong></p>
-        <p>Join the waitlist to hear when a home becomes available.</p>
+        <h2 id="rentals-full-title" class="availability-heading"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/></svg>Rental Availability</h2>
+        <p class="availability-status"><strong>All properties are currently occupied.</strong></p>
+        <p class="availability-intro">Be notified when a rental becomes available.</p>
+        <details class="waitlist-disclosure">
+          <summary><span class="waitlist-open-label">Join Our Waitlist</span><span class="waitlist-close-label">Close Waitlist</span><svg class="waitlist-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 
         <!-- Formspree waitlist form (uses existing endpoint) -->
         <form id="waitlist-form" action="https://formspree.io/f/xldnwbqq" method="POST" class="waitlist-form">
@@ -179,12 +198,13 @@
           <input type="email" id="waitlist-email" name="email" required placeholder="you@example.com" autocomplete="email" maxlength="254">
 
           <label for="waitlist-message">Comments (optional)</label>
-          <textarea id="waitlist-message" name="message" rows="2" maxlength="2000" placeholder="Move-in date, household size, pets, preferred neighbourhood, etc."></textarea>
+          <textarea id="waitlist-message" name="message" rows="2" maxlength="2000" placeholder="Tell us what you’re looking for…"></textarea>
 
           <div class="button-row">
             <button type="submit">Join Waitlist</button>
           </div>
         </form>
+        </details>
 
         <!-- The "Prefer to email" line and duplicate email address have been removed per your request. -->
 
