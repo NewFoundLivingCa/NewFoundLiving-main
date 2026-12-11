@@ -11,8 +11,49 @@
   <link rel="icon" type="image/png" sizes="32x32" href="Logos/tinylogo1.png" />
   
   <link rel="stylesheet" href="styles.css?v=20261211a" />
+  <style>
+    .nfl-page.tenant-centre-page .tenant-container {
+      max-width: 960px;
+    }
+    .tenant-centre-page .tenant-support {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+    .tenant-centre-page .tenant-support-card {
+      display: grid;
+      grid-template-columns: 1.5rem minmax(0, 1fr) 1.25rem;
+      column-gap: 1rem;
+      min-height: 104px;
+      padding: 1.15rem clamp(1rem, 3vw, 1.75rem);
+    }
+    .tenant-centre-page .tenant-support-card > .support-icon {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .tenant-centre-page .tenant-support-card > .support-copy {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .tenant-centre-page .tenant-support-card > .support-arrow {
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: end;
+    }
+    .tenant-centre-page .support-copy strong {
+      font-size: 1.15rem;
+    }
+    .tenant-centre-page .support-copy span {
+      font-size: .95rem;
+    }
+    @media (max-width: 480px) {
+      .tenant-centre-page .tenant-support-card {
+        column-gap: .65rem;
+        min-height: 88px;
+      }
+    }
+  </style>
 </head>
-<body class="nfl-page">
+<body class="nfl-page tenant-centre-page">
   <nav class="navbar-minimal" role="navigation" aria-label="Main navigation">
     <div class="nav-center">
       <a class="header-brand" href="index.html" aria-label="Newfound Living homepage"><img src="Logos/logo.webp" alt="" width="92" height="92"><span class="header-brand-copy"><strong>NEWFOUND LIVING</strong><span>Newfoundland &amp; Labrador</span></span></a>
