@@ -117,9 +117,11 @@
       <div class="nav-left-placeholder" aria-hidden="true"></div>
 
       <ul class="nav-links" role="menubar">
-        <li><a href="index.html" class="nav-link active" role="menuitem" aria-current="page">Home</a></li>
-        <li><a href="rental-application.html" class="nav-link" role="menuitem">Application</a></li>
-        <li><a href="about.html" class="nav-link" role="menuitem">About</a></li>
+        <li><a role="menuitem" href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+        <li><a role="menuitem" href="properties.html" class="nav-link">Properties</a></li>
+        <li><a role="menuitem" href="rental-application.html" class="nav-link">Application</a></li>
+        <li><a role="menuitem" href="tenant-centre.html" class="nav-link">Tenant Centre</a></li>
+        <li><a role="menuitem" href="about.html" class="nav-link">About</a></li>
       </ul>
 
       <button class="nav-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
@@ -130,7 +132,9 @@
     <div id="mobile-menu" class="mobile-menu-wrap hidden" aria-hidden="true">
       <nav class="mobile-menu" role="menu" aria-label="Mobile menu">
         <a role="menuitem" href="index.html" class="active" aria-current="page">Home</a>
+        <a role="menuitem" href="properties.html">Properties</a>
         <a role="menuitem" href="rental-application.html">Application</a>
+        <a role="menuitem" href="tenant-centre.html">Tenant Centre</a>
         <a role="menuitem" href="about.html">About</a>
       </nav>
     </div>
@@ -147,13 +151,15 @@
         </div>
 
         <div class="intro" aria-label="About Newfound Living">
-          <h1>Rent directly from a local owner</h1>
+          <h1>A better way to rent.</h1>
           <p class="brand-tagline">Locally Owned. Personally Managed.</p>
           <p class="intro-text">Clean, comfortable rental homes in Newfoundland, with direct communication and personal service from the owner.</p>
-          <a class="home-about-link" href="about.html">Get to know Newfound Living</a>
+          <div class="site-actions"><a class="btn-primary" href="properties.html">Explore Our Properties</a><a class="home-about-link" href="#rentals-full">Join the Waitlist</a></div>
         </div>
       </section>
       <!-- /Intro panel -->
+      <section class="site-block" aria-label="Our approach"><div class="site-stats"><div><strong>Local</strong><span>Newfoundland owned</span></div><div><strong>Direct</strong><span>Deal with the owner</span></div><div><strong>Quality</strong><span>Responsible ownership</span></div></div></section>
+      <section class="site-block" aria-labelledby="portfolio-heading"><h2 id="portfolio-heading">Our Properties</h2><p>Explore selected properties in our growing portfolio.</p><div class="portfolio-grid"><article class="portfolio-card"><img src="16carlowmain/Main%20Outside.jpg" alt="Exterior of the Carlow Place rental property" loading="lazy" decoding="async" width="640" height="400"><div class="portfolio-copy"><h3>Carlow Place</h3><p>Residential rental property in St. John's.</p><span class="property-status">Not currently advertised</span></div></article><article class="portfolio-card"><div class="property-visual" aria-hidden="true"><svg viewBox="0 0 48 48" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 23 24 7l19 16M10 20v22h28V20M19 42V28h10v14"/></svg></div><div class="portfolio-copy"><h3>Greenspond Drive</h3><p>Residential property in St. John's.</p><span class="property-status">Not currently advertised</span></div></article></div><a class="site-text-link" href="properties.html">View our portfolio</a></section>
 
       <!-- Rentals full + waitlist: replaces the previous ad/listing area.
            This keeps the site's header/footer/background identical while making the content larger and easier to read. -->
@@ -182,6 +188,7 @@
         <div id="waitlist-feedback" class="waitlist-feedback" aria-live="polite" style="display:none;"></div>
       </section>
       <!-- /Rentals full -->
+      <section class="site-block"><h2>How Can We Help?</h2><div class="service-grid"><a href="rental-application.html">Apply for a Rental</a><a href="tenant-centre.html">Tenant Support</a><a href="about.html">About Us</a><a href="mailto:info.newfoundliving@gmail.com">Contact Us</a></div></section>
 
     </div>
   </main>
@@ -200,6 +207,7 @@
       </div>
     </div>
     <div class="privacy">Your privacy matters. We use the information you provide to respond to enquiries and process rental applications.</div>
+    <p class="footer-policy"><a href="privacy.html">Privacy information</a></p>
   </footer>
   </div>
 
