@@ -35,8 +35,8 @@
 * { box-sizing: border-box; }
 html,body { height:100%; margin:0; padding:0; font-family:'Segoe UI','Arial',sans-serif; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; color:var(--white); }
 body {
-  background-color: #222;
-  background-image: linear-gradient(rgba(16,19,20,0.30), rgba(16,19,20,0.30)), url('Logos/city.webp');
+  background-color: #f6f5ef;
+  background-image: none;
   background-repeat: no-repeat;
   background-position: center center;
   background-attachment: fixed;
@@ -485,4 +485,109 @@ body.nfl-page { min-height: 100vh; min-height: 100svh; height: auto; }
 }
 @media (min-width:601px) and (max-width:760px) {
   .properties-page .portfolio-grid { grid-template-columns:minmax(0,1fr); }
+}
+
+/* Newfound Living — minimalist forest and ivory identity.
+   Scoped to the public site; existing interaction and form markup stays intact. */
+:root {
+  --forest:#173e37; --forest-deep:#12332d; --ivory:#f6f5ef;
+  --paper:#fffefa; --ink:#223c35; --secondary:#53665e;
+  --brand-green-1:#28685b; --brand-green-2:#205c50;
+  --muted:#d8e0d7; --container-bg:transparent;
+}
+body.nfl-page { display:flex; flex-direction:column; min-height:100vh; min-height:100svh; height:auto; background:var(--ivory); color:var(--ink); line-height:1.6; }
+.nfl-page .navbar-minimal { flex-shrink:0; background:var(--forest-deep); border:0; border-bottom:1px solid #31524a; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; padding:0; margin:0; }
+.nfl-page .nav-center { width:100%; max-width:1160px; height:auto; min-height:88px; padding:8px 28px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.header-brand { display:flex; align-items:center; justify-content:center; flex-shrink:0; text-decoration:none; }
+.header-brand img { display:block; width:88px; height:76px; object-fit:contain; }
+.nfl-page .nav-links { position:static; transform:none; gap:20px; white-space:nowrap; }
+.nfl-page .nav-links a { display:block; color:#e9efe8; background:transparent; padding:10px 0 8px; border-radius:0; font-size:.95rem; font-weight:600; border-bottom:2px solid transparent; }
+.nfl-page .nav-links a.active { background:transparent; color:#fff; border-color:#b7d9c8; box-shadow:none; }
+.nfl-page .nav-links a:hover,.nfl-page .nav-links a:focus { background:transparent; color:white; transform:none; box-shadow:none; border-color:#b7d9c8; }
+.nfl-page .nav-toggle { background:transparent; border:1px solid #77928a; box-shadow:none; border-radius:7px; }
+.nfl-page .mobile-menu-wrap { background:var(--forest-deep); border:1px solid #57776d; right:16px; top:calc(100% + 4px); }
+.nfl-page .mobile-menu a.active { background:#28685b; box-shadow:none; }
+.nfl-page main { flex:1 0 auto; }
+.nfl-page main > .container { width:100%; max-width:1000px; margin:0 auto; padding:clamp(2.25rem,5vw,4rem) clamp(1.15rem,4vw,3rem); color:var(--ink); background:transparent; border:0; border-radius:0; box-shadow:none; }
+.nfl-page main h1 { font-family:Georgia,'Times New Roman',serif; font-size:clamp(2rem,4.5vw,3rem); line-height:1.15; letter-spacing:-.035em; color:var(--forest); font-weight:600; }
+.nfl-page main h2,.nfl-page main h3 { color:var(--forest); }
+.nfl-page .brand-tagline { color:#28685b; font-weight:700; }
+.nfl-page .site-text-link,.nfl-page .privacy-copy a,.nfl-page .about-contact-link,.nfl-page .application-intro a { color:#205c50; text-underline-offset:3px; }
+.nfl-page a:focus-visible,.nfl-page button:focus-visible,.nfl-page input:focus-visible,.nfl-page select:focus-visible,.nfl-page textarea:focus-visible,.nfl-page summary:focus-visible { outline:2px solid #28685b; outline-offset:4px; }
+.nfl-page .navbar-minimal a:focus-visible,.nfl-page .navbar-minimal button:focus-visible,.nfl-page .site-footer a:focus-visible { outline-color:#b7d9c8; }
+.nfl-page .btn-primary,.nfl-page .btn-primary--small,.nfl-page .remove-entry,.nfl-page .btn-mini,.nfl-page .contact-us-btn { background:var(--brand-green-2); color:white; border:1px solid transparent; box-shadow:none; border-radius:6px; font-weight:600; font-family:inherit; line-height:1.4; }
+.nfl-page .btn-primary:hover,.nfl-page .btn-primary--small:hover,.nfl-page .remove-entry:hover,.nfl-page .btn-mini:hover { background:var(--forest-deep); box-shadow:none; }
+.nfl-page .site-footer.compact-footer,.nfl-page.home-page .homepage-content > footer { width:100%; max-width:none; flex-shrink:0; margin:0; padding:1.25rem 1rem 1.35rem; background:var(--forest-deep); color:#fff; border:0; border-radius:0; box-shadow:none; }
+.nfl-page .compact-footer-links a,.nfl-page .compact-footer-links a:visited { color:#e9efe8; }
+.nfl-page .footer-copyright,.nfl-page .compact-footer-links .support-icon { color:#bfd6ca; }
+.nfl-page .floating-contact { display:none; }
+/* Home: typographic hero, no photo or floating panel. */
+.nfl-page.home-page .homepage-content { flex:1; width:100%; padding:0; gap:0; justify-content:flex-start; }
+.nfl-page.home-page .homepage-content > main { flex:1; }
+.nfl-page.home-page .homepage-content > main > .container { width:100%; max-width:none; margin:0; padding:0; }
+.home-page .intro-panel { background:var(--forest); padding:clamp(3rem,7vw,5.5rem) 1.25rem; }
+.home-page .intro-panel .intro { max-width:720px; margin:0 auto; color:#fff; }
+.home-page .intro-panel h1 { color:#fff; font-size:clamp(2.6rem,6vw,4.6rem); margin:.65rem 0 1rem; }
+.home-page .intro-panel .brand-tagline { color:#c0dfcf; font-size:.82rem; letter-spacing:.09em; text-transform:uppercase; margin:0; }
+.home-page .intro-panel .intro-text { color:#e5eee7; max-width:550px; margin:0 auto; font-size:clamp(1rem,2vw,1.15rem); line-height:1.7; }
+.home-page .site-block { max-width:820px; margin:0 auto; padding:2.25rem 1.25rem; border-top:0; }
+.home-page .site-stats { gap:1rem; }
+.home-page .site-stats > div+div { border-left:1px solid var(--muted); }
+.home-page .site-stats strong { color:var(--forest); font-family:Georgia,'Times New Roman',serif; font-size:clamp(1.25rem,3vw,1.65rem); font-weight:600; }
+.home-page .site-stats span { color:var(--secondary); font-size:.85rem; }
+.nfl-page.home-page .waitlist { width:calc(100% - 2.5rem); max-width:640px; margin:0 auto; padding:clamp(1.25rem,4vw,2rem); background:var(--paper); border:1px solid var(--muted); border-radius:10px; color:var(--ink); box-shadow:0 4px 18px #173e3709; }
+.home-page .waitlist .availability-heading { color:var(--forest); font-size:1.4rem; }
+.home-page .availability-heading svg { color:#28685b; }
+.home-page .waitlist .availability-intro { color:var(--secondary); }
+.home-page .waitlist-disclosure summary,.nfl-page.home-page .waitlist button { background:var(--brand-green-2); border:1px solid transparent; color:#fff; border-radius:6px; }
+.home-page .waitlist-disclosure summary:hover,.nfl-page.home-page .waitlist button:hover { background:var(--forest-deep); }
+.home-page .waitlist-feedback { color:#205c50; }
+.home-page .home-portfolio-link { margin:1.25rem auto 2.75rem; padding:0 1rem; }
+/* Portfolio and tenant cards */
+.properties-page .portfolio-grid { max-width:820px; }
+.nfl-page .portfolio-card,.nfl-page .tenant-support-card,.nfl-page .about-card { background:var(--paper); border:1px solid var(--muted); border-radius:9px; box-shadow:0 3px 12px #173e3708; }
+.nfl-page .portfolio-copy p,.nfl-page .resource-lead,.nfl-page .support-copy span,.nfl-page .tenant-emergency { color:var(--secondary); }
+.nfl-page .property-status { background:#e9f0e8; color:#31594b; border:1px solid #d8e5da; }
+.nfl-page .tenant-support-card,.nfl-page .tenant-support-card:visited { color:var(--forest); }
+.nfl-page .tenant-support-card:hover { background:#eaf0e9; border-color:#79978a; }
+.nfl-page .support-icon,.nfl-page .support-arrow,.nfl-page .about-icon { color:#28685b; }
+.nfl-page .tenant-container { max-width:820px; }
+.nfl-page .tenant-header { margin-bottom:1.8rem; }
+.nfl-page .tenant-emergency { margin:1.25rem 0 0; }
+.nfl-page .about-hero { padding:0 0 2rem; }
+.nfl-page .about-hero .about-eyebrow,.nfl-page .leadership-card .leadership-role { color:#28685b; }
+.nfl-page .about-subtitle { color:var(--secondary); }
+.nfl-page .about-card h3,.nfl-page .about-block h2,.nfl-page .about-hero h1 { color:var(--forest); }
+.nfl-page .leadership-card { border-top:3px solid #28685b; text-align:left; }
+.nfl-page .leadership-card .leadership-bio + .leadership-bio { margin-top:.8rem; border-top:0; padding-top:0; }
+.nfl-page .privacy-copy { color:var(--ink); }
+/* Light form controls, validation and confirmation states. */
+.nfl-page .form-section { background:var(--paper); border-color:var(--muted); box-shadow:none; }
+.nfl-page .form-section h2,.nfl-page label,.nfl-page .pet-label-text { color:var(--ink); }
+.nfl-page input[type=text],.nfl-page input[type=email],.nfl-page input[type=tel],.nfl-page input[type=date],.nfl-page input[type=url],.nfl-page input[type=number],.nfl-page textarea,.nfl-page select { background:#fff; color:var(--ink); border:1px solid #b9c9bd; font-family:inherit; color-scheme:light; }
+.nfl-page input::placeholder,.nfl-page textarea::placeholder { color:#65756c; opacity:1; }
+.nfl-page select { appearance:auto; }
+.nfl-page select option { background:#fff; color:var(--ink); }
+.nfl-page input[type=radio],.nfl-page input[type=checkbox],.nfl-page #step-progress { accent-color:#28685b; }
+.nfl-page .required-note,.nfl-page .helper,.nfl-page .wizard-caption,.nfl-page .review-block h3 { color:var(--secondary); }
+.nfl-page .radio-square { background:#fff; border:2px solid #9aafa2; box-shadow:none; }
+.nfl-page .pet-option input[type=radio]:checked + .radio-square { background:#28685b; border-color:#28685b; }
+.nfl-page .pet-option input:focus-visible + .radio-square { outline-color:#28685b; }
+.nfl-page #wizard-error,.nfl-page .field-error { color:#872d2d; background:#fff0ed; border:1px solid #e1b7af; box-shadow:none; }
+.nfl-page .submit-success { background:#e4f0e5; color:#205c50; border:1px solid #c6dacb; }
+.nfl-page button:disabled { opacity:.6; cursor:not-allowed; }
+@media(max-width:760px) {
+  .nfl-page .nav-center { min-height:72px; padding:6px 18px; }
+  .header-brand img { width:76px; height:60px; }
+  .nfl-page .nav-links { display:none; }
+  .nfl-page .nav-toggle { display:inline-flex; }
+  .nfl-page main > .container { padding:2rem 1.15rem; }
+  .nfl-page.home-page .homepage-content { padding:0; }
+  .home-page .intro-panel { padding:3.3rem 1.2rem; }
+  .home-page .site-block { padding:1.6rem .85rem; }
+  .home-page .site-stats { gap:.5rem; }
+  .home-page .site-stats span { font-size:.76rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .nfl-page *, .nfl-page *::before, .nfl-page *::after { transition:none!important; scroll-behavior:auto!important; }
 }

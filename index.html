@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://www.newfoundliving.ca/" />
   <meta name="description" content="Newfound Living offers locally owned rental homes in St. John's, Newfoundland. Explore our properties and join the waitlist for future rental availability." />
   <link rel="icon" type="image/png" sizes="32x32" href="Logos/tinylogo1.png" />
-  <link rel="stylesheet" href="styles.css?v=20261210d" />
+  
   <style>
     /* Increased base font size for this page so the relatively small
        amount of content reads comfortably across devices. Adjust here
@@ -129,11 +129,12 @@
     .waitlist input, .waitlist textarea, .waitlist button { font-family:inherit; }
     .waitlist input::placeholder, .waitlist textarea::placeholder { color:#a3b0ae; opacity:1; }
   </style>
+  <link rel="stylesheet" href="styles.css?v=20261210e" />
 </head>
 <body class="nfl-page home-page">
   <nav class="navbar-minimal" role="navigation" aria-label="Main navigation">
     <div class="nav-center">
-      <div class="nav-left-placeholder" aria-hidden="true"></div>
+      <a class="header-brand" href="index.html" aria-label="Newfound Living homepage"><img src="Logos/logo.webp" alt="Newfound Living" width="92" height="92"></a>
 
       <ul class="nav-links" role="menubar">
         <li><a role="menuitem" href="index.html" class="nav-link active" aria-current="page">Home</a></li>
@@ -165,13 +166,11 @@
 
       <!-- Intro panel: logo above the centered intro copy (preserved content & layout) -->
       <section class="intro-panel" aria-label="Welcome to Newfound Living">
-        <div class="logo-container">
-          <img src="Logos/logo.webp" alt="Newfound Living Logo" class="site-logo" />
-        </div>
+        
 
         <div class="intro" aria-label="About Newfound Living">
-          <h1>A better way to rent.</h1>
           <p class="brand-tagline">Locally Owned. Personally Managed.</p>
+          <h1>A better way to rent.</h1>
           <p class="intro-text">Clean, comfortable rental homes in Newfoundland, with personal service directly from the owner.</p>
           
         </div>
@@ -215,8 +214,6 @@
 
     </div>
   </main>
-
-  <a class="floating-contact" href="mailto:info.newfoundliving@gmail.com?subject=General%20Inquiry" aria-label="Contact Newfound Living">Contact</a>
 
   <footer class="site-footer compact-footer" role="contentinfo">
   <div class="compact-footer-links">
