@@ -652,3 +652,38 @@ body.nfl-page { display:flex; flex-direction:column; min-height:100vh; min-heigh
   .header-brand-copy > span { font-size:.73rem; }
   .nfl-page .header-brand img { width:36px; height:36px; }
 }
+
+
+/* Unified interior page branding */
+:root { --brand-mist:#eaf0e9; --brand-line:#c6d8cd; }
+/* Match the homepage's forest-green hero while keeping content on ivory. */
+.nfl-page:not(.home-page) main > .container { position:relative; isolation:isolate; padding-top:0; }
+.nfl-page:not(.home-page) .page-brand-hero {
+  position:relative; isolation:isolate; padding:clamp(2.75rem,6.5vw,5rem) 0;
+  margin:0 0 clamp(1.5rem,3vw,2.5rem); text-align:left; color:#e5eee7;
+}
+.nfl-page:not(.home-page) .page-brand-hero::before {
+  content:""; position:absolute; inset:0; background:var(--forest);
+  box-shadow:0 0 0 100vmax var(--forest); clip-path:inset(0 -100vmax); z-index:-1;
+}
+.nfl-page:not(.home-page) .page-brand-hero h1 {
+  color:#fff; font-family:inherit; font-weight:750; letter-spacing:-.035em;
+  font-size:clamp(2.25rem,5.2vw,4rem); line-height:1.15; margin:0 0 .65rem;
+}
+.nfl-page:not(.home-page) .page-brand-hero .brand-tagline { color:#c0dfcf; margin:0; }
+.nfl-page:not(.home-page) .page-brand-hero .about-lead,
+.nfl-page:not(.home-page) .page-brand-hero .resource-lead,
+.nfl-page:not(.home-page) .page-brand-hero .application-intro { color:#e5eee7; max-width:560px; margin:.8rem 0 0; }
+.nfl-page:not(.home-page) .page-brand-hero a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+.nfl-page:not(.home-page) .page-brand-hero a:focus-visible { outline-color:#c0dfcf; }
+.nfl-page:not(.home-page) main h2 { font-family:inherit; font-weight:700; letter-spacing:-.02em; }
+.nfl-page .portfolio-card,.nfl-page .tenant-support-card,.nfl-page .about-card { background:var(--brand-mist); border-color:var(--brand-line); }
+.nfl-page .leadership-card { border-top:3px solid var(--brand-green-1); }
+.nfl-page .tenant-support-card:hover { background:#dce9df; border-color:#79978a; }
+.nfl-page .application-page .form-section, .nfl-page.application-page .form-section { background:var(--brand-mist); border-color:var(--brand-line); }
+.nfl-page.application-page .form-section h2 { color:var(--forest); }
+.nfl-page.application-page .wizard-caption { color:var(--brand-green-2); }
+.nfl-page .property-status { background:#dce9df; border-color:#c6d8cd; }
+@media(max-width:760px) {
+  .nfl-page:not(.home-page) .page-brand-hero { padding:2.75rem .35rem; }
+}
