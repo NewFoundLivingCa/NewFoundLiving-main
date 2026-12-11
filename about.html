@@ -51,6 +51,18 @@
       .about-section { padding: 0 1rem; font-size: 1rem; line-height: 1.5; }
       .about-container > h1 { font-size: 1.45rem; }
     }
+    /* Leadership cards: scoped to the About page */
+    .leadership-tagline { color: #b8dcd4; margin: 0 0 1rem; }
+    .leadership-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.6rem; }
+    .leadership-card { min-width: 0; padding: 1.25rem; border: 1px solid var(--muted); border-top: 3px solid var(--brand-green-1); border-radius: 12px; background: rgba(255,255,255,0.03); }
+    .leadership-card h3 { margin: 0; color: #fff; font-size: 1.2rem; }
+    .leadership-card .leadership-role { margin: .25rem 0 .75rem; color: #b8dcd4; font-weight: 600; }
+    .leadership-card p:last-child { margin-bottom: 0; }
+    @media (max-width:700px) {
+      .leadership-grid { grid-template-columns: minmax(0, 1fr); }
+      .leadership-card { padding: 1rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -104,6 +116,21 @@
         <p>
           Our approach is simple: take care of the homes, take care of the people, and everything else tends to fall into place.
         </p>
+
+        <h2>Our Leadership</h2>
+        <p class="leadership-tagline">Two generations of experience. One shared vision.</p>
+        <div class="leadership-grid">
+          <article class="leadership-card">
+            <h3>Ryan Parsons</h3>
+            <p class="leadership-role">Founder &amp; Owner</p>
+            <p>Ryan leads the day-to-day operations and long-term growth of Newfound Living, overseeing property acquisitions, renovations, tenant relationships, and the ongoing care of each home. His hands-on approach reflects a commitment to responsible ownership, quality housing, and direct, personal service.</p>
+          </article>
+          <article class="leadership-card">
+            <h3>Terry Parsons</h3>
+            <p class="leadership-role">Strategic Business Advisor</p>
+            <p>Terry brings decades of experience in engineering consulting, business management, and property development. He provides strategic guidance on business planning, investment decisions, and sustainable growth, helping Newfound Living build a strong foundation for the future.</p>
+          </article>
+        </div>
 
         <h2>Our Mission</h2>
         <p>
