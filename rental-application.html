@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://img.icons8.com https://upload.wikimedia.org; connect-src https://formspree.io; form-action https://formspree.io; object-src 'none'; base-uri 'none'; upgrade-insecure-requests" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Rental Application | Newfound Living</title>
   <link rel="icon" type="image/png" sizes="32x32" href="Logos/tinylogo1.png" />
@@ -48,7 +50,7 @@
     .application-page .centered-title { margin:.8rem 0 .4rem; }
     .application-page .brand-tagline { margin:0; }
     .application-page .required-note { margin:0 auto 1.4rem; max-width:42rem; line-height:1.5; }
-    #rental-form [hidden] { display:none !important; }
+    #rental-form[hidden], #rental-form [hidden] { display:none !important; }
     .wizard-progress { width:100%; max-width:700px; }
     .wizard-caption { display:flex; justify-content:space-between; color:#a8d9cd; font-weight:600; }
     #step-progress { width:100%; height:10px; accent-color:#43a895; margin:.65rem 0; }
@@ -104,7 +106,8 @@
       <div id="submitSuccess" class="submit-success" role="status" aria-live="polite"></div>
 
       <!-- Formspree form: action points to your Formspree endpoint -->
-      <form id="rental-form" action="https://formspree.io/f/xldnwbqq" method="POST" enctype="multipart/form-data" novalidate>
+      <noscript><p>JavaScript is required to use this application. Please contact us by email for assistance.</p></noscript>
+      <form hidden id="rental-form" action="https://formspree.io/f/xldnwbqq" method="POST" enctype="multipart/form-data" novalidate>
         <!-- Formspree helpers: JS will populate _subject/_replyto and set _next -->
         <input type="hidden" name="_subject" id="_subject" value="Rental Application" />
         <input type="hidden" name="_next" id="_next" value="" />
@@ -116,29 +119,29 @@
           <h2>Personal Information</h2>
 
           <label for="full-name">Full Name</label>
-          <input type="text" id="full-name" name="full_name" required autocomplete="name" />
+          <input type="text" id="full-name" name="full_name" required autocomplete="name" maxlength="254" />
 
           <label for="email">Email</label>
-          <input type="email" id="email" name="email_address" required autocomplete="email" />
+          <input type="email" id="email" name="email_address" required autocomplete="email" maxlength="254" />
 
           <label for="phone">Phone Number</label>
-          <input type="tel" id="phone" name="phone_number" required autocomplete="tel" />
+          <input type="tel" id="phone" name="phone_number" required autocomplete="tel" maxlength="64" />
 
           <label for="current-address">Current Address</label>
-          <textarea id="current-address" name="current_address" rows="2" required></textarea>
+          <textarea id="current-address" name="current_address" rows="2" required maxlength="4000"></textarea>
 
           <label for="landlord-name">Current Landlord Name (if applicable)</label>
-          <input type="text" id="landlord-name" name="landlord_name" />
+          <input type="text" id="landlord-name" name="landlord_name" maxlength="254" />
 
           <label for="landlord-contact">Landlord Contact (if applicable)</label>
-          <input type="text" id="landlord-contact" name="landlord_contact" />
+          <input type="text" id="landlord-contact" name="landlord_contact" maxlength="254" />
         </fieldset>
 
         <fieldset class="form-section" aria-label="Property details">
           <h2>Property Details</h2>
 
           <label for="property-address">Property and Unit Address</label>
-          <input type="text" id="property-address" name="property_address" required placeholder="e.g., 123 Main St" />
+          <input type="text" id="property-address" name="property_address" required placeholder="e.g., 123 Main St" maxlength="254" />
 
           <label for="move-in-date">Desired Move-in Date</label>
           <input type="date" id="move-in-date" name="move_in_date" required />
@@ -156,7 +159,7 @@
           <label for="income-source">Primary income source</label><select id="income-source" name="income_source" required><option value="">Select</option><option>Employment</option><option>Self-employment</option><option>Pension</option><option>Benefits or financial assistance</option><option>Student funding</option><option>Other or multiple sources</option></select>
           <label for="monthly-income">Monthly household income before tax (CAD, optional)</label><input id="monthly-income" name="monthly_income" type="number" min="0" step="0.01" inputmode="decimal">
           <label for="employer-name">Employer or business name (if applicable)</label>
-          <input type="text" id="employer-name" name="employer_name" />
+          <input type="text" id="employer-name" name="employer_name" maxlength="254" />
 
           <label><strong>Proof of Income / Financial Assistance</strong></label>
           <p class="helper">
@@ -218,13 +221,13 @@
           </div>
 
           <div id="pet-fields"><label for="pet-type" style="margin-top:8px;">Type / Breed (optional)</label>
-          <input type="text" id="pet-type" name="pet_type_text" placeholder="e.g., Beagle, Medium / Other details" />
+          <input type="text" id="pet-type" name="pet_type_text" placeholder="e.g., Beagle, Medium / Other details" maxlength="254" />
 
           <label for="pet-number">How many pets?</label>
           <input type="number" id="pet-number" name="pet_number" min="0" />
 
           <label for="pet-details">Description (age, size, etc.)</label>
-          <textarea id="pet-details" name="pet_details" placeholder="e.g., 3 years, medium size, vaccinated" rows="3"></textarea></div>
+          <textarea id="pet-details" name="pet_details" placeholder="e.g., 3 years, medium size, vaccinated" rows="3" maxlength="4000"></textarea></div>
         </fieldset>
 
         <fieldset class="form-section" aria-label="Other details">
@@ -240,7 +243,7 @@
 
 
           <label for="other-info">Any other information you’d like to provide? (optional)</label>
-          <textarea id="other-info" name="other_info" rows="3"></textarea>
+          <textarea id="other-info" name="other_info" rows="3" maxlength="4000"></textarea>
         </fieldset>
 
         <fieldset class="form-section" aria-label="Declaration">
@@ -249,7 +252,7 @@
 
           <label class="consent-label"><input type="checkbox" name="verification_consent" value="Yes" required> I declare that my information is accurate and authorize Newfound Living to contact my listed landlord and references to verify relevant application information.</label>
           <label for="applicant-signature">Electronic signature (full name)</label>
-          <input type="text" id="applicant-signature" name="applicant_signature" required />
+          <input type="text" id="applicant-signature" name="applicant_signature" required maxlength="254" />
 
           <label for="applicant-signature-date">Date</label>
           <input type="date" id="applicant-signature-date" name="applicant_signature_date" required />
@@ -266,13 +269,13 @@
   <footer class="site-footer" role="contentinfo">
     <div class="footer-row">
       <div class="email-link">
-        <img class="icon" src="https://img.icons8.com/ios-filled/50/ffffff/new-post.png" alt="Email icon" />
+        <img class="icon" loading="lazy" decoding="async" width="22" height="22" src="https://img.icons8.com/ios-filled/50/ffffff/new-post.png" alt="Email icon" />
         <a href="mailto:info.newfoundliving@gmail.com">info.newfoundliving@gmail.com</a>
       </div>
 
       <div class="social-link">
-        <img class="icon" src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook logo" />
-        <a href="https://www.facebook.com/profile.php?id=61577097797242" target="_blank" rel="noopener">Visit our Facebook page</a>
+        <img class="icon" loading="lazy" decoding="async" width="22" height="22" src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook logo" />
+        <a href="https://www.facebook.com/profile.php?id=61577097797242" target="_blank" rel="noopener noreferrer">Visit our Facebook page</a>
       </div>
     </div>
 
@@ -281,180 +284,7 @@
 
   <a class="floating-contact" href="mailto:info.newfoundliving@gmail.com?subject=General%20Inquiry" aria-label="Contact Newfound Living">Contact</a>
 
-  <script>
-
-
-  // Occupant / Reference dynamic adders
-  (function () {
-    let occupantCount = 0;
-    const addOccupantBtn = document.getElementById('add-occupant');
-    const occupantsList = document.getElementById('occupants-list');
-    if (addOccupantBtn) {
-      addOccupantBtn.addEventListener('click', () => {
-        occupantCount++;
-        const div = document.createElement('div');
-        div.className = 'occupant-fields';
-        div.dataset.index = occupantCount;
-        div.style.display = 'flex';
-        div.style.gap = '8px';
-        div.style.flexWrap = 'wrap';
-        div.style.marginTop = '.6rem';
-        div.innerHTML = `
-          <input type="text" name="occupant_name_${occupantCount}" aria-label="Occupant name" placeholder="Name" style="flex:1 1 200px" required />
-          <button type="button" class="btn-primary--small remove-entry" aria-label="Remove occupant" style="margin-left:6px;">Remove</button>
-        `;
-        occupantsList.appendChild(div);
-        div.querySelector('.remove-entry').addEventListener('click', () => div.remove());
-      });
-    }
-
-    let referenceCount = 0;
-    const addReferenceBtn = document.getElementById('add-reference');
-    const referencesList = document.getElementById('references-list');
-    if (addReferenceBtn) {
-      addReferenceBtn.addEventListener('click', () => {
-        referenceCount++;
-        const div = document.createElement('div');
-        div.className = 'reference-fields';
-        div.dataset.index = referenceCount;
-        div.style.display = 'flex';
-        div.style.gap = '8px';
-        div.style.flexWrap = 'wrap';
-        div.style.marginTop = '.6rem';
-        div.innerHTML = `
-          <input type="text" name="reference_name_${referenceCount}" placeholder="Name" style="flex:1 1 200px" required />
-          <input type="tel" name="reference_phone_${referenceCount}" placeholder="Phone Number" style="width:160px" required />
-          <input type="text" name="reference_relationship_${referenceCount}" placeholder="Relationship" style="flex:1 1 160px" required />
-          <button type="button" class="btn-primary--small remove-entry" aria-label="Remove reference" style="margin-left:6px;">Remove</button>
-        `;
-        referencesList.appendChild(div);
-        div.querySelector('.remove-entry').addEventListener('click', () => div.remove());
-      });
-    }
-  })();
-
-  // Proof of income flow + email helper
-  (function () {
-    const proofRadios = Array.from(document.querySelectorAll('input[name="proof_option"]'));
-    const googleFlow = document.getElementById('google-flow');
-    const emailFlow = document.getElementById('email-flow');
-    const emailProofBtn = document.getElementById('email-proof-btn');
-
-    function showFlow() {
-      const r = document.querySelector('input[name="proof_option"]:checked');
-      const val = r ? r.value : 'google_form';
-      if (val === 'google_form') {
-        if (googleFlow) { googleFlow.style.display = ''; googleFlow.setAttribute('aria-hidden','false'); }
-        if (emailFlow) { emailFlow.style.display = 'none'; emailFlow.setAttribute('aria-hidden','true'); }
-      } else {
-        if (googleFlow) { googleFlow.style.display = 'none'; googleFlow.setAttribute('aria-hidden','true'); }
-        if (emailFlow) { emailFlow.style.display = ''; emailFlow.setAttribute('aria-hidden','false'); }
-      }
-    }
-    proofRadios.forEach(r => r.addEventListener('change', showFlow));
-    showFlow();
-
-    if (emailProofBtn) emailProofBtn.addEventListener('click', () => {
-      const to = 'info.newfoundliving@gmail.com';
-      const fullName = (document.getElementById('full-name') || {value:''}).value;
-      const property = (document.getElementById('property-address') || {value:''}).value;
-      const subject = `Proof of Income for ${fullName || '[Your Name]'} - ${property || '[Property]'}`;
-      const bodyLines = ['Hello Newfound Living,', '', 'I am attaching proof of income for my rental application.', '', `Name: ${fullName || ''}`, `Property: ${property || ''}`, '', 'Please confirm receipt.', '', 'Thank you.'];
-      const mailto = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
-      window.location.href = mailto;
-    });
-  })();
-
-  // Pet option keyboard/click handling + required toggles
-  (function () {
-    const petRadios = Array.from(document.querySelectorAll('input[name="pets"]'));
-    const petType = document.getElementById('pet-type');
-    const petNumber = document.getElementById('pet-number');
-    const petDetails = document.getElementById('pet-details');
-
-    function updatePetRequireds() {
-      const selected = document.querySelector('input[name="pets"]:checked');
-      const isYes = selected && selected.value === 'Yes';
-      petType.required = false;
-      petNumber.min = isYes ? '1' : '0';
-      petNumber.required = isYes;
-      petDetails.required = isYes;
-    }
-
-    petRadios.forEach(r => r.addEventListener('change', updatePetRequireds));
-    updatePetRequireds();
-  })();
-
-  // Six-step application: keep all answers in the form until confirmed submission.
-  (() => {
-    const form=document.getElementById('rental-form');
-    const steps=Array.from(form.querySelectorAll('fieldset.form-section'));
-    const back=document.getElementById('wizard-back'), next=document.getElementById('wizard-next'), submit=document.getElementById('wizard-submit');
-    const error=document.getElementById('wizard-error'), success=document.getElementById('submitSuccess');
-    let current=0,sending=false;
-    const clear=()=>{error.hidden=true;error.textContent='';};
-    const fail=message=>{error.textContent=message;error.hidden=false;error.scrollIntoView({block:'center'});};
-    const date=new Date();
-    document.getElementById('applicant-signature-date').value=date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
-    function syncPets(){
-      const yes=form.querySelector('input[name="pets"]:checked')?.value==='Yes';
-      const box=document.getElementById('pet-fields');box.hidden=!yes;
-      box.querySelectorAll('input,textarea').forEach(el=>{el.disabled=!yes;});
-      document.getElementById('pet-number').required=yes;
-      document.getElementById('pet-details').required=yes;
-    }
-    form.querySelectorAll('[name="pets"]').forEach(el=>el.addEventListener('change',syncPets));
-    function review(){
-      const root=document.getElementById('review-content');root.replaceChildren();
-      steps.slice(0,5).forEach((step,i)=>{
-        const block=document.createElement('div');block.className='review-block';
-        const h=document.createElement('h3');h.textContent=step.querySelector('h2').textContent;block.append(h);
-        step.querySelectorAll('input,select,textarea').forEach(el=>{
-          if(el.disabled||!el.value||(['radio','checkbox'].includes(el.type)&&!el.checked))return;
-          const p=document.createElement('p');
-          const label=el.type==='radio'?(el.name==='pets'?'Pets':'Proof method'):(el.labels?.[0]?.textContent.trim()||el.getAttribute('aria-label')||el.placeholder||el.name);
-          p.textContent=label+': '+(el.tagName==='SELECT'?el.selectedOptions[0].textContent:el.value);block.append(p);
-        });
-        const b=document.createElement('button');b.type='button';b.className='btn-primary--small';b.textContent='Edit';b.addEventListener('click',()=>show(i));block.append(b);root.append(block);
-      });
-    }
-    function show(index,focus=true){
-      current=index;clear();steps.forEach((s,i)=>s.hidden=i!==index);
-      document.getElementById('step-label').textContent='Step '+(index+1)+' of '+steps.length;
-      document.getElementById('step-percent').textContent=Math.round((index+1)/steps.length*100)+'%';
-      document.getElementById('step-progress').value=index+1;
-      back.hidden=index===0;next.hidden=index===steps.length-1;submit.hidden=index!==steps.length-1;
-      if(index===steps.length-1)review();
-      if(focus){const h=steps[index].querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});form.scrollIntoView({block:'start'});}
-    }
-    function validate(index){
-      const bad=Array.from(steps[index].querySelectorAll('input,select,textarea')).find(el=>el.willValidate&&(!el.checkValidity()||(el.required&&['text','tel','textarea'].includes(el.type)&&!el.value.trim())));
-      if(!bad)return true;
-      if(current!==index)show(index);
-      const label=bad.labels?.[0]?.textContent.trim()||bad.getAttribute('aria-label')||bad.placeholder||'Required field';
-      fail(label+': '+(bad.validationMessage||'Please complete this field.'));
-      bad.focus();bad.reportValidity();return false;
-    }
-    next.addEventListener('click',()=>{clear();if(validate(current)&&current<steps.length-1)show(current+1);});
-    back.addEventListener('click',()=>{if(!sending&&current>0)show(current-1);});
-    form.addEventListener('submit',async event=>{
-      event.preventDefault();if(sending)return;
-      if(current<steps.length-1){next.click();return;}
-      clear();for(let i=0;i<steps.length;i++)if(!validate(i))return;
-      document.getElementById('_subject').value=['Rental Application',document.getElementById('full-name').value.trim(),document.getElementById('property-address').value.trim()].join(' - ');
-      document.getElementById('_replyto').value=document.getElementById('email').value.trim();
-      const data=new FormData(form);data.delete('_next');
-      sending=true;submit.disabled=true;back.disabled=true;submit.textContent='Submitting…';
-      try{
-        const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});
-        if(!response.ok)throw Error('Submission unsuccessful');
-        form.hidden=true;form.style.display='none';success.textContent='Thank you — your application has been received. We will be in touch as appropriate.';success.style.display='block';success.tabIndex=-1;success.focus();
-      }catch(e){fail('We could not confirm your submission. Your answers are still here. Please try again or contact info.newfoundliving@gmail.com.');}
-      finally{sending=false;submit.disabled=false;back.disabled=false;submit.textContent='Submit Application';}
-    });
-    syncPets();show(0,false);
-  })();
-  </script>
+  <script src="js/rental-application.js" defer></script>
   <script src="js/navigation.js" defer></script>
 </body>
 </html>
