@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://img.icons8.com https://upload.wikimedia.org; connect-src https://formspree.io; form-action https://formspree.io; object-src 'none'; base-uri 'none'; upgrade-insecure-requests" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Newfound Living | Locally Owned Rental Homes</title>
   <link rel="icon" type="image/png" sizes="32x32" href="Logos/tinylogo1.png" />
@@ -165,10 +167,10 @@
           <input type="hidden" name="_captcha" value="true">
 
           <label for="waitlist-email">Email <span aria-hidden="true">*</span></label>
-          <input type="email" id="waitlist-email" name="email" required placeholder="you@example.com" autocomplete="email">
+          <input type="email" id="waitlist-email" name="email" required placeholder="you@example.com" autocomplete="email" maxlength="254">
 
           <label for="waitlist-message">Comments (optional)</label>
-          <textarea id="waitlist-message" name="message" rows="2" placeholder="Move-in date, household size, pets, preferred neighbourhood, etc."></textarea>
+          <textarea id="waitlist-message" name="message" rows="2" maxlength="2000" placeholder="Move-in date, household size, pets, preferred neighbourhood, etc."></textarea>
 
           <div class="button-row">
             <button type="submit">Join Waitlist</button>
@@ -189,12 +191,12 @@
   <footer class="site-footer" role="contentinfo">
     <div class="footer-row">
       <div class="email-link">
-        <img class="icon" src="https://img.icons8.com/ios-filled/50/ffffff/new-post.png" alt="Email icon" />
+        <img class="icon" loading="lazy" decoding="async" width="22" height="22" src="https://img.icons8.com/ios-filled/50/ffffff/new-post.png" alt="Email icon" />
         <a href="mailto:info.newfoundliving@gmail.com">info.newfoundliving@gmail.com</a>
       </div>
       <div class="social-link">
-        <img class="icon" src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook logo" />
-        <a href="https://www.facebook.com/profile.php?id=61577097797242" target="_blank" rel="noopener">Visit our Facebook page</a>
+        <img class="icon" loading="lazy" decoding="async" width="22" height="22" src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook logo" />
+        <a href="https://www.facebook.com/profile.php?id=61577097797242" target="_blank" rel="noopener noreferrer">Visit our Facebook page</a>
       </div>
     </div>
     <div class="privacy">Your privacy matters. We use the information you provide to respond to enquiries and process rental applications.</div>
@@ -204,40 +206,7 @@
   <script src="js/navigation.js" defer></script>
 
   <!-- Waitlist form AJAX logic (keeps user on same page and shows inline feedback) -->
-  <script>
-  (function () {
-    var form = document.getElementById('waitlist-form');
-    var feedback = document.getElementById('waitlist-feedback');
-    if (!form) return;
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var action = form.action;
-      var data = new FormData(form);
-      fetch(action, {
-        method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      }).then(function (response) {
-        if (response.ok) {
-          feedback.style.display = 'block';
-          feedback.textContent = 'Thanks — we received your request and will be in touch.';
-          form.reset();
-        } else {
-          response.json().then(function (data) {
-            feedback.style.display = 'block';
-            feedback.textContent = data.error || 'Submission failed. Please email info.newfoundliving@gmail.com';
-          }).catch(function () {
-            feedback.style.display = 'block';
-            feedback.textContent = 'Submission failed. Please email info.newfoundliving@gmail.com';
-          });
-        }
-      }).catch(function () {
-        feedback.style.display = 'block';
-        feedback.textContent = 'Submission failed. Please email info.newfoundliving@gmail.com';
-      });
-    });
-  })();
-  </script>
+  <script src="js/waitlist.js" defer></script>
 
 </body>
 </html>
