@@ -129,12 +129,12 @@
     .waitlist input, .waitlist textarea, .waitlist button { font-family:inherit; }
     .waitlist input::placeholder, .waitlist textarea::placeholder { color:#a3b0ae; opacity:1; }
   </style>
-  <link rel="stylesheet" href="styles.css?v=20261210e" />
+  <link rel="stylesheet" href="styles.css?v=20261210f" />
 </head>
 <body class="nfl-page home-page">
   <nav class="navbar-minimal" role="navigation" aria-label="Main navigation">
     <div class="nav-center">
-      <a class="header-brand" href="index.html" aria-label="Newfound Living homepage"><img src="Logos/logo.webp" alt="Newfound Living" width="92" height="92"></a>
+      <a class="header-brand" href="index.html" aria-label="Newfound Living homepage"><img src="Logos/logo.webp" alt="" width="92" height="92"><span class="header-brand-copy"><strong>NEWFOUND LIVING</strong><span>Newfoundland &amp; Labrador</span></span></a>
 
       <ul class="nav-links" role="menubar">
         <li><a role="menuitem" href="index.html" class="nav-link active" aria-current="page">Home</a></li>
@@ -171,20 +171,20 @@
         <div class="intro" aria-label="About Newfound Living">
           <p class="brand-tagline">Locally Owned. Personally Managed.</p>
           <h1>A better way to rent.</h1>
-          <p class="intro-text">Clean, comfortable rental homes in Newfoundland, with personal service directly from the owner.</p>
+          <p class="intro-text">Quality homes in Newfoundland. Rent directly from a local owner who cares.</p>
+          <a class="hero-cta" href="properties.html">Explore Our Properties</a>
           
         </div>
       </section>
       <!-- /Intro panel -->
-      <section class="site-block" aria-label="Our approach"><div class="site-stats"><div><strong>Local</strong><span>Newfoundland owned</span></div><div><strong>Direct</strong><span>Deal with the owner</span></div><div><strong>Quality</strong><span>Responsible ownership</span></div></div></section>
+      <section class="site-block home-values" aria-label="Our approach"><div class="site-stats"><div><svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>Local Ownership</strong></div><div><svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4-3 5 2 3-1 8 4-3 7-4 3-3-1-3 1-7-7 2-5m2-3 4 5 3-2 6 6m-7 2 3 3m-6-1 2 2"/></svg><strong>Personal Service</strong></div><div><svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/></svg><strong>Quality Homes</strong></div></div></section>
       
 
       <!-- Rentals full + waitlist: replaces the previous ad/listing area.
            This keeps the site's header/footer/background identical while making the content larger and easier to read. -->
       <section id="rentals-full" class="waitlist" aria-labelledby="rentals-full-title">
-        <h2 id="rentals-full-title" class="availability-heading"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/></svg>Rental Availability</h2>
-        <p class="availability-status"><strong>All properties are currently occupied.</strong></p>
-        <p class="availability-intro">Be notified when a rental becomes available.</p>
+        <h2 id="rentals-full-title" class="availability-heading">Find your next home.</h2>
+        <p class="availability-status">All properties are currently occupied. Join our waitlist for future rental opportunities.</p>
         <details class="waitlist-disclosure">
           <summary><span class="waitlist-open-label">Join Our Waitlist</span><span class="waitlist-close-label">Close Waitlist</span><svg class="waitlist-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 
@@ -210,12 +210,13 @@
         <div id="waitlist-feedback" class="waitlist-feedback" aria-live="polite" style="display:none;"></div>
       </section>
       <!-- /Rentals full -->
-      <p class="home-portfolio-link"><a class="site-text-link" href="properties.html">Explore Our Properties</a></p>
+      <section class="home-story" aria-labelledby="home-story-heading"><h2 id="home-story-heading">Rooted in Newfoundland.</h2><p>A family-run rental business built on responsible ownership, personal relationships and long-term commitment.</p><a class="site-text-link" href="about.html">Get to know us <span aria-hidden="true">→</span></a></section>
 
     </div>
   </main>
 
   <footer class="site-footer compact-footer" role="contentinfo">
+  <p class="footer-brand">NEWFOUND LIVING</p>
   <div class="compact-footer-links">
     <a href="mailto:info.newfoundliving@gmail.com" aria-label="Email Newfound Living"><svg class="support-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
     <a href="https://www.facebook.com/profile.php?id=61577097797242" target="_blank" rel="noopener noreferrer"><svg class="support-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1 .5-2 2-2h2V2h-3c-4 0-5 2-5 5v2H7v4h3v8"/></svg><span>Facebook</span></a>
