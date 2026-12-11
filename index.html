@@ -179,6 +179,9 @@
     }
   </style>
   <link rel="stylesheet" href="styles.css?v=20261211a" />
+  <style>
+    .nfl-page.home-page .home-portfolio{max-width:900px;width:calc(100% - 2.5rem);margin:0 auto;padding:0 0 1.75rem;text-align:left}.home-page .home-portfolio h2{font-size:clamp(1.45rem,3vw,1.85rem);color:var(--forest);margin:0 0 .65rem}.home-page .home-portfolio p{color:var(--secondary);margin:0 0 1rem}.home-portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:0 0 .75rem}.nfl-page .home-property{display:flex;flex-direction:column;gap:.4rem;padding:1rem;background:var(--brand-mist);border:1px solid var(--brand-line);border-radius:8px;text-decoration:none;color:var(--forest)}.home-property strong{font-size:1.05rem}.home-property span{font-size:.85rem;color:var(--secondary)}.nfl-page .home-property:hover{border-color:var(--forest)}.home-page .home-portfolio .site-text-link{display:inline-flex;align-items:center;min-height:44px;gap:.3rem}.nfl-page.home-page .hero-actions .hero-cta-secondary{background:transparent;color:var(--ivory);border:1px solid var(--ivory)}.nfl-page.home-page .hero-actions .hero-cta-secondary:hover{background:var(--ivory);color:var(--forest)}@media(max-width:600px){.home-portfolio-grid{grid-template-columns:1fr;gap:.5rem}.nfl-page .home-property{padding:.8rem 1rem}}
+  </style>
 </head>
 <body class="nfl-page home-page">
   <nav class="navbar-minimal" role="navigation" aria-label="Main navigation">
@@ -219,11 +222,11 @@
 
         <div class="intro" aria-label="About Newfound Living">
           <p class="brand-tagline">Locally Owned. Personally Managed.</p>
-          <h1>Locally owned rentals in St. John’s</h1>
-          <p class="intro-text">All properties are currently occupied. Join the waitlist to hear about future availability.</p>
+          <h1>Quality homes. Local ownership.</h1>
+          <p class="intro-text">Comfortable, well-maintained residential rental homes in St. John’s, Newfoundland. Rent directly from a local owner who takes pride in every home.</p>
           <div class="hero-actions">
-            <a class="hero-cta" href="#waitlist-form">Join the Waitlist</a>
-            <a class="hero-cta hero-cta-secondary" href="properties.html"><span>Explore Properties</span></a>
+            <a class="hero-cta" href="properties.html">Explore Our Properties</a>
+            <a class="hero-cta hero-cta-secondary" href="#rentals-full"><span>Join Our Rental Waitlist</span></a>
           </div>
           
         </div>
@@ -232,10 +235,22 @@
       <section class="site-block home-values" aria-label="Our approach"><div class="site-stats"><div><svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><strong>Local Ownership</strong></div><div><svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4-3 5 2 3-1 8 4-3 7-4 3-3-1-3 1-7-7 2-5m2-3 4 5 3-2 6 6m-7 2 3 3m-6-1 2 2"/></svg><strong>Personal Service</strong></div><div><svg class="value-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/></svg><strong>Quality Homes</strong></div></div></section>
       
 
+      <section class="home-portfolio" aria-labelledby="portfolio-heading">
+        <h2 id="portfolio-heading">Our rental portfolio</h2>
+        <p>Residential homes in St. John’s, owned and personally managed by Newfound Living.</p>
+        <div class="home-portfolio-grid">
+          <a href="properties.html" class="home-property"><strong>Carlow Place</strong><span>St. John’s · Currently occupied</span></a>
+          <a href="properties.html" class="home-property"><strong>Greenspond Drive</strong><span>St. John’s · Currently occupied</span></a>
+          <a href="properties.html" class="home-property"><strong>Cape Broyle Place</strong><span>St. John’s · Currently occupied</span></a>
+        </div>
+        <a class="site-text-link" href="properties.html">Explore our portfolio <span aria-hidden="true">→</span></a>
+      </section>
       <!-- Rentals full + waitlist: replaces the previous ad/listing area.
            This keeps the site's header/footer/background identical while making the content larger and easier to read. -->
       <section id="rentals-full" class="waitlist" aria-labelledby="rentals-full-title">
-        <h2 id="rentals-full-title" class="availability-heading">Rental waitlist</h2>
+        <h2 id="rentals-full-title" class="availability-heading">Rental availability &amp; waitlist</h2>
+        <p class="availability-status">Our rental homes are currently occupied. Join our waitlist to express interest in future openings.</p>
+        <p class="availability-intro">We may contact you when a suitable rental becomes available. Joining the waitlist is free and does not guarantee a rental or replace the rental application process.</p>
         <details class="waitlist-disclosure">
           <summary><span class="waitlist-open-label">Join the Waitlist</span><span class="waitlist-close-label">Close Waitlist</span><svg class="waitlist-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 
@@ -248,11 +263,12 @@
           <input type="email" id="waitlist-email" name="email" required placeholder="you@example.com" autocomplete="email" maxlength="254">
 
           <label for="waitlist-message">Comments (optional)</label>
-          <textarea id="waitlist-message" name="message" rows="2" maxlength="2000" placeholder="Tell us what you’re looking for…"></textarea>
+          <textarea id="waitlist-message" name="message" rows="2" maxlength="2000" placeholder="Preferred move-in date, unit size or other preferences…"></textarea>
 
           <div class="button-row">
             <button type="submit">Join Waitlist</button>
           </div>
+        <p class="availability-intro">Your information is used to manage rental enquiries. Read our <a href="privacy.html">privacy policy</a>.</p>
         </form>
         </details>
 
